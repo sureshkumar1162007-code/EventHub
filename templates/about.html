@@ -1,0 +1,133 @@
+{% extends "base.html" %}
+
+{% block title %}About Me | EventHub{% endblock %}
+
+{% block content %}
+
+<section class="profile-hero">
+
+    <p class="eyebrow">GET TO KNOW THE DEVELOPER</p>
+
+    <h1>Hello, I'm <span>Suresh Kumar V.</span></h1>
+
+    <p>
+        Student Developer | Computer Science and Engineering
+    </p>
+
+</section>
+
+<main>
+
+    <section class="section profile-section">
+
+        <!-- ABOUT ME -->
+        <div class="profile-card">
+
+            <p class="eyebrow">ABOUT ME</p>
+
+            <h2>Suresh Kumar V.</h2>
+
+            <p>
+                I'm currently pursuing Integrated M.Tech in
+                Computer Science and Engineering (Data Science)
+                at VIT Vellore.
+            </p>
+
+            <p>
+                I'm interested in technology, programming
+                and developing useful software applications.
+                I enjoy learning new concepts and applying
+                them through practical projects.
+            </p>
+
+        </div>
+
+
+        <!-- EDUCATION -->
+        <div class="profile-card">
+
+            <p class="eyebrow">EDUCATION</p>
+
+            <h2>Academic Details</h2>
+
+            <div class="profile-detail">
+                <strong>College</strong>
+                <span>VIT Vellore</span>
+            </div>
+
+            <div class="profile-detail">
+                <strong>Programme</strong>
+                <span>Integrated M.Tech CSE (Data Science)</span>
+            </div>
+
+            <div class="profile-detail">
+                <strong>School</strong>
+                <span>St Joseph Matric Higher Secondary School</span>
+            </div>
+
+        </div>
+
+
+        <!-- PROJECT -->
+        <div class="profile-card">
+
+            <p class="eyebrow">MY PROJECT</p>
+
+            <h2>EventHub</h2>
+
+            <p>
+                EventHub is an event discovery and registration
+                platform designed to help users explore upcoming
+                events and register easily.
+            </p>
+
+            <p>
+                This project brings together frontend development,
+                backend programming and database management.
+            </p>
+
+        </div>
+
+
+        <!-- CONTACT -->
+        <div class="profile-card">
+
+            <p class="eyebrow">CONNECT WITH ME</p>
+
+            <h2>Contact Details</h2>
+
+            <div class="profile-detail">
+                <strong>Email</strong>
+
+                <a href="mailto:sureshkumar1162007@gmail.com">
+                    sureshkumar1162007@gmail.com
+                </a>
+            </div>
+
+            <div class="profile-detail">
+                <strong>GitHub</strong>
+
+                <a
+                    href="https://github.com/sureshkumar1162007-code"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    View GitHub Profile
+                </a>
+            </div>
+
+        </div>
+
+    </section>
+
+    <div class="back-home">
+
+        <a href="{{ url_for('index') }}" class="button">
+            Back to EventHub
+        </a>
+
+    </div>
+
+</main>
+
+{% endblock %}

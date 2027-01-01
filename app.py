@@ -28,6 +28,9 @@ def admin_required(fn):
 
 @app.route("/")
 def index():
+    @app.route("/about")
+def about():
+    return render_template("about.html")
     try:
         conn = get_db()
         cur = conn.cursor(dictionary=True)
