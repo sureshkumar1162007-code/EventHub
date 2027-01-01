@@ -4,278 +4,301 @@
 
 {% block content %}
 
-\<!-- HERO SECTION -->
+<section class="hero">
+    <div>
+        <p class="eyebrow">YOUR NEXT EXPERIENCE STARTS HERE</p>
 
-\<section class="hero">
-&#x20;   \<div>
-&#x20;       \<p class="eyebrow">YOUR NEXT EXPERIENCE STARTS HERE\</p>
+        <h1>
+            Discover events.<br>
+            <span>Create memories.</span>
+        </h1>
 
-```
-    <h1>
-        Discover events.<br>
-        <span>Create memories.</span>
-    </h1>
+        <p>
+            Find workshops, technology conferences, music festivals
+            and more. Discover exciting events and register easily.
+        </p>
 
-    <p>
-        Find workshops, technology conferences, music festivals
-        and more. Discover exciting events and register easily.
-    </p>
+        <a class="button" href="#events">Explore Events</a>
+    </div>
+</section>
 
-    <a class="button" href="#events">Explore Events</a>
-</div>
-```
+<main>
 
-\</section>
+    <section id="events" class="section">
 
-\<main>
+        <div class="section-heading">
+            <div>
+                <p class="eyebrow">WHAT'S HAPPENING</p>
+                <h2>Upcoming Events</h2>
+            </div>
 
-```
-<!-- EVENTS SECTION -->
-<section id="events" class="section">
-
-    <div class="section-heading">
-
-        <div>
-            <p class="eyebrow">WHAT'S HAPPENING</p>
-            <h2>Upcoming Events</h2>
+            <input
+                type="search"
+                id="search"
+                class="search"
+                placeholder="Search events..."
+            >
         </div>
 
-        <input
-            type="search"
-            id="search"
-            class="search"
-            placeholder="Search events..."
-        >
+        {% if db_error %}
+            <p class="flash error">
+                Database connection issue. Please check your database connection.
+            </p>
+        {% endif %}
 
-    </div>
+        <div class="grid" id="eventGrid">
 
-    {% if db_error %}
-        <p class="flash error">
-            Database connection issue. Please check your MySQL connection.
-        </p>
-    {% endif %}
+            {% for event in events %}
 
-    <div class="grid" id="eventGrid">
+            <article class="card">
 
-        {% for event in events %}
+                {% if event.image_url %}
+                    <img src="{{ event.image_url }}" alt="{{ event.title }}">
+                {% else %}
+                    <div class="placeholder">EVENTHUB</div>
+                {% endif %}
 
-        <article class="card">
+                <div class="card-body">
 
-            {% if event.image_url %}
+                    <span class="tag">{{ event.category }}</span>
 
-                <img
-                    src="{{ event.image_url }}"
-                    alt="{{ event.title }}"
-                >
+                    <h3>{{ event.title }}</h3>
+
+                    <p>{{ event.description }}</p>
+
+                    <p class="muted">
+                        📅 {{ event.event_date }}
+                        &nbsp; · &nbsp;
+                        📍 {{ event.location }}
+                    </p>
+
+                    <button
+                        type="button"
+                        class="button full register-button"
+                        data-id="{{ event.id }}"
+                        data-title="{{ event.title }}"
+                    >
+                        Register Now
+                    </button>
+
+                </div>
+            </article>
 
             {% else %}
 
-                <div class="placeholder">
-                    EVENTHUB
-                </div>
+                <p>No events are available yet. Please check back soon.</p>
 
-            {% endif %}
+            {% endfor %}
 
-            <div class="card-body">
+        </div>
+    </section>
 
-                <span class="tag">
-                    {{ event.category }}
-                </span>
+    <section id="about" class="about section">
 
-                <h3>{{ event.title }}</h3>
+        <p class="eyebrow">ABOUT EVENTHUB</p>
 
-                <p>{{ event.description }}</p>
+        <h2>Everything happening, in one place.</h2>
 
-                <p class="muted">
-                    📅 {{ event.event_date }}
-                    &nbsp; · &nbsp;
-                    📍 {{ event.location }}
+        <p>
+            EventHub helps people discover events and makes
+            registration simple. Explore something new, meet
+            people with similar interests and take part in
+            experiences that matter.
+        </p>
+
+    </section>
+
+    <section id="contact" class="section contact">
+
+        <p class="eyebrow">GET IN TOUCH</p>
+
+        <h2>Contact Us</h2>
+
+        <p>
+            Email:
+            <a href="mailto:sureshkumar1162007@gmail.com">
+                sureshkumar1162007@gmail.com
+            </a>
+        </p>
+
+        <p>Have questions about an event? Contact our EventHub team.</p>
+
+    </section>
+
+    <section class="developer-section section" id="developer">
+
+        <p class="eyebrow">MEET THE DEVELOPER</p>
+
+        <h2>Behind EventHub</h2>
+
+        <div class="developer-card">
+
+            <div class="developer-info">
+
+                <h3>Suresh Kumar V.</h3>
+
+                <p class="developer-role">
+                    Student Developer | CSE - Data Science
                 </p>
 
-                <button
-                    type="button"
-                    class="button full register-button"
-                    data-id="{{ event.id }}"
-                    data-title="{{ event.title }}"
-                >
-                    Register Now
-                </button>
+                <p>
+                    I'm a student at VIT Vellore, pursuing
+                    Integrated M.Tech in Computer Science
+                    and Engineering (Data Science).
+                </p>
+
+                <p>
+                    EventHub is a project developed to make
+                    discovering and registering for events
+                    easier and more convenient.
+                </p>
+
+                <a href="{{ url_for('about') }}" class="button">
+                    Know More About Me
+                </a>
 
             </div>
 
-        </article>
-
-        {% else %}
-
-            <p>No events are available yet. Please check back soon.</p>
-
-        {% endfor %}
-
-    </div>
-
-</section>
-
-
-<!-- ABOUT EVENTHUB SECTION -->
-<section id="about" class="about section">
-
-    <p class="eyebrow">ABOUT EVENTHUB</p>
-
-    <h2>Everything happening, in one place.</h2>
-
-    <p>
-        EventHub helps people discover events and makes
-        registration simple. Explore something new, meet
-        people with similar interests and take part in
-        experiences that matter.
-    </p>
-
-</section>
-
-
-<!-- CONTACT SECTION -->
-<section id="contact" class="section contact">
-
-    <p class="eyebrow">GET IN TOUCH</p>
-
-    <h2>Contact Us</h2>
-
-    <p>
-        Email:
-        <a href="mailto:sureshkumar1162007@gmail.com">
-            sureshkumar1162007@gmail.com
-        </a>
-    </p>
-
-    <p>
-        Have questions about an event?
-        Contact our EventHub team.
-    </p>
-
-</section>
-
-
-<!-- MEET THE DEVELOPER SECTION -->
-<section class="developer-section section" id="developer">
-
-    <p class="eyebrow">MEET THE DEVELOPER</p>
-
-    <h2>Behind EventHub</h2>
-
-    <div class="developer-card">
-
-        <div class="developer-info">
-
-            <h3>Suresh Kumar V.</h3>
-
-            <p class="developer-role">
-                Student Developer | CSE - Data Science
-            </p>
-
-            <p>
-                I'm a student at VIT Vellore, pursuing
-                Integrated M.Tech in Computer Science
-                and Engineering (Data Science).
-            </p>
-
-            <p>
-                EventHub is a project developed to make
-                discovering and registering for events
-                easier and more convenient.
-            </p>
-
-            <a href="{{ url_for('about') }}" class="button">
-                Know More About Me
-            </a>
-
         </div>
 
-    </div>
+    </section>
 
-</section>
-```
+</main>
 
-\</main>
+<div class="modal" id="registrationModal" aria-hidden="true">
 
-\<!-- REGISTRATION POPUP -->
-
-\<div     class="modal"     id="registrationModal"     aria-hidden="true" >
-
-```
-<div class="modal-panel">
-
-    <button
-        type="button"
-        class="x"
-        id="closeModal"
-        aria-label="Close"
-    >
-        &times;
-    </button>
-
-    <p class="eyebrow">SAVE YOUR PLACE</p>
-
-    <h2>Event Registration</h2>
-
-    <p id="chosenEvent" class="muted"></p>
-
-    <form
-        id="registrationForm"
-        method="POST"
-    >
-
-        <label>
-            Your Name
-
-            <input
-                type="text"
-                name="name"
-                placeholder="Enter your name"
-                maxlength="120"
-                required
-            >
-        </label>
-
-        <label>
-            Email Address
-
-            <input
-                type="email"
-                name="email"
-                placeholder="Enter your email"
-                maxlength="180"
-                required
-            >
-        </label>
-
-        <label>
-            Phone Number
-
-            <input
-                type="tel"
-                name="phone"
-                placeholder="Enter your phone number"
-                maxlength="30"
-                required
-            >
-        </label>
+    <div class="modal-panel">
 
         <button
-            type="submit"
-            class="button full"
+            type="button"
+            class="x"
+            id="closeModal"
+            aria-label="Close"
         >
-            Submit Registration
+            &times;
         </button>
 
-    </form>
+        <p class="eyebrow">SAVE YOUR PLACE</p>
+
+        <h2>Event Registration</h2>
+
+        <p id="chosenEvent" class="muted"></p>
+
+        <form id="registrationForm" method="POST">
+
+            <label>
+                Your Name
+                <input
+                    type="text"
+                    name="name"
+                    placeholder="Enter your name"
+                    maxlength="120"
+                    required
+                >
+            </label>
+
+            <label>
+                Email Address
+                <input
+                    type="email"
+                    name="email"
+                    placeholder="Enter your email"
+                    maxlength="180"
+                    required
+                >
+            </label>
+
+            <label>
+                Phone Number
+                <input
+                    type="tel"
+                    name="phone"
+                    placeholder="Enter your phone number"
+                    maxlength="30"
+                    required
+                >
+            </label>
+
+            <button type="submit" class="button full">
+                Submit Registration
+            </button>
+
+        </form>
+
+    </div>
 
 </div>
-```
 
-\</div>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
 
-\<!-- JAVASCRIPT -->
+    const modal = document.getElementById("registrationModal");
+    const form = document.getElementById("registrationForm");
+    const chosenEvent = document.getElementById("chosenEvent");
+    const closeButton = document.getElementById("closeModal");
+    const searchInput = document.getElementById("search");
 
-\<script>  document.addEventListener("DOMContentLoaded", function () {      const modal = document.getElementById("registrationModal");      const form = document.getElementById("registrationForm");      const chosenEvent = document.getElementById("chosenEvent");      const closeButton = document.getElementById("closeModal");      const searchInput = document.getElementById("search");       // OPEN REGISTRATION POPUP      document.querySelectorAll(".register-button").forEach(function (button) {          button.addEventListener("click", function () {              const eventId = this.dataset.id;              const eventTitle = this.dataset.title;              form.action = "/register/" + eventId;              chosenEvent.textContent = "Event: " + eventTitle;              modal.style.display = "flex";              modal.setAttribute("aria-hidden", "false");          });      });       // CLOSE REGISTRATION POPUP      function closeRegistration() {          modal.style.display = "none";          modal.setAttribute("aria-hidden", "true");      }       closeButton.addEventListener("click", closeRegistration);       // CLOSE WHEN CLICKING OUTSIDE POPUP      modal.addEventListener("click", function (event) {          if (event.target === modal) {              closeRegistration();          }      });       // SEARCH EVENTS      searchInput.addEventListener("input", function () {          const query = this.value.toLowerCase();          document.querySelectorAll(".card").forEach(function (card) {              const eventText = card.innerText.toLowerCase();              card.style.display = eventText.includes(query) ? "" : "none";          });      });       // CLOSE POPUP USING ESCAPE KEY      document.addEventListener("keydown", function (event) {          if (event.key === "Escape") {              closeRegistration();          }      });  });  \</script>
+    // OPEN REGISTRATION POPUP
+    document.querySelectorAll(".register-button").forEach(function (button) {
+
+        button.addEventListener("click", function () {
+
+            const eventId = this.dataset.id;
+            const eventTitle = this.dataset.title;
+
+            form.action = "/register/" + eventId;
+
+            chosenEvent.textContent = "Event: " + eventTitle;
+
+            modal.style.display = "flex";
+            modal.setAttribute("aria-hidden", "false");
+
+        });
+
+    });
+
+    // CLOSE REGISTRATION POPUP
+    function closeRegistration() {
+        modal.style.display = "none";
+        modal.setAttribute("aria-hidden", "true");
+    }
+
+    closeButton.addEventListener("click", closeRegistration);
+
+    // CLOSE WHEN CLICKING OUTSIDE POPUP
+    modal.addEventListener("click", function (event) {
+
+        if (event.target === modal) {
+            closeRegistration();
+        }
+
+    });
+
+    // SEARCH EVENTS
+    searchInput.addEventListener("input", function () {
+
+        const query = this.value.toLowerCase();
+
+        document.querySelectorAll(".card").forEach(function (card) {
+
+            const eventText = card.innerText.toLowerCase();
+
+            card.style.display = eventText.includes(query) ? "" : "none";
+
+        });
+
+    });
+
+    // CLOSE USING ESCAPE KEY
+    document.addEventListener("keydown", function (event) {
+
+        if (event.key === "Escape") {
+            closeRegistration();
+        }
+
+    });
+
+});
+</script>
 
 {% endblock %}
